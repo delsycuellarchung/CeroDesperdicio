@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CeroDesperdicio</title>
+  <meta name="description" content="Plataforma que conecta panaderías, restaurantes y cafeterías con personas que buscan comida a precio reducido en Santa Cruz.">
+  <meta name="theme-color" content="#0b2f24">
+  <link rel="icon" href="favicon.ico?v=3" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-logo" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="24" fill="#0f4634"/>
+      <path d="M13.5 28.5a11 11 0 0 1 18.5-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32.5 15.5v5.5h-5.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M34.5 19.5a11 11 0 0 1-18.5 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M15.5 32.5V27h5.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 21c4.2 0 7 2.8 7 7-4.2 0-7-2.8-7-7z" fill="#f18a2a"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m16.5 16.5 4 4"/>
+      </g>
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 4h2l2.3 10.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H6"/>
+        <circle cx="10" cy="20" r="1.4"/>
+        <circle cx="18" cy="20" r="1.4"/>
+      </g>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </g>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M12 5v14M5 12h14"/>
+      </g>
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M5 12h14"/>
+      </g>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/>
+      </g>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M9 5v14M15 5v14"/>
+      </g>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8"/>
+        <path d="M12 8v4.2l2.8 1.7"/>
+      </g>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21c4.2-4 7-7.2 7-10.5a7 7 0 1 0-14 0C5 13.8 7.8 17 12 21z"/>
+        <circle cx="12" cy="10.3" r="2.4"/>
+      </g>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m5 13 4.2 4L19 7"/>
+      </g>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4.5 21 20H3z"/>
+        <path d="M12 10v4.5M12 17.4v.1"/>
+      </g>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 19C5 10.8 11.8 4 20 4c0 8.2-6.8 15-15 15z"/>
+        <path d="M5 19c3.4-4.9 7.7-9.2 12.6-11.6"/>
+      </g>
+    </symbol>
+    <symbol id="i-bread" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 12.4a3.6 3.6 0 0 1 3.6-3.4h7.8a3.6 3.6 0 0 1 3.6 3.4v4.1a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5z"/>
+        <path d="m9 12.4.9 3"/>
+        <path d="m12.4 12.4.9 3"/>
+        <path d="m15.8 12.4.9 3"/>
+      </g>
+    </symbol>
+    <symbol id="i-fork" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 21V10"/>
+        <path d="M4.5 3v4.5a2.5 2.5 0 0 0 5 0V3"/>
+        <path d="M17 3c1.8 0 3.2 1.9 3.2 4.2S18.8 11.4 17 11.4s-3.2-1.9-3.2-4.2S15.2 3 17 3z"/>
+        <path d="M17 11.4V21"/>
+      </g>
+    </symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 8.5h11v5a5.5 5.5 0 0 1-5.5 5.5A5.5 5.5 0 0 1 5 13.5z"/>
+        <path d="M16 9.8h1.6a2.6 2.6 0 0 1 0 5.2H16"/>
+        <path d="M8.5 3v2.2M12 2.5v2.7"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#explorar" data-goto="explorar" aria-label="CeroDesperdicio — inicio">
+        <img class="brand-mark" src="img/logo-removebg.webp" alt="" width="64" height="64">
+      </a>
+
+      <nav class="main-nav" aria-label="Secciones">
+        <button class="tab is-active" data-goto="explorar" aria-current="page">Explorar</button>
+        <button class="tab" data-goto="reservas">Mis pedidos <span class="tab-count" id="resCount" hidden>0</span></button>
+        <button class="tab" data-goto="panel">Mi negocio</button>
+      </nav>
+
+      <button class="cart-btn" id="cartButton" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>
+        <span class="cart-btn-label">Carrito</span>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </button>
+      <span class="sr-only" id="cartSr" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ==================== EXPLORAR ==================== -->
+    <section class="view" data-view="explorar" id="explorar">
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1 class="hero-title" aria-label="Comida rica y fresca, cerca de ti y a mitad de precio.">
+              <span id="heroTyped" aria-hidden="true">Comida rica y fresca, cerca de ti y a mitad de precio.</span><span class="typed-caret" aria-hidden="true"></span>
+            </h1>
+            <p class="hero-sub">Cada día, panaderías, restaurantes y cafeterías de Santa Cruz publican lo mejor de su cocina a precios reducidos. Reservas y retiras en el local.</p>
+            <div class="hero-actions">
+              <a class="btn btn-accent" href="#catalogo" data-scroll="catalogo">Ver ofertas de hoy</a>
+              <button class="btn btn-ghost" data-goto="panel">Soy un negocio</button>
+            </div>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>Ofertas activas</dt>
+              <dd id="heroOffers">–</dd>
+            </div>
+            <div>
+              <dt>Ahorro promedio</dt>
+              <dd id="heroSaving">–</dd>
+            </div>
+            <div>
+              <dt>Negocios aliados</dt>
+              <dd id="heroVenues">–</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="section-divider reveal" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none" focusable="false">
+          <path d="M0,42 C240,78 480,4 720,34 C960,64 1200,12 1440,44 L1440,70 L0,70 Z"/>
+        </svg>
+      </div>
+
+      <section class="section section-catalog" id="catalogo">
+        <div class="container catalog-inner">
+          <div class="section-head reveal">
+          <div>
+            <h2>Ofertas cerca de ti</h2>
+          </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-field">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="searchInput" type="search" placeholder="Buscar pan, almuerzo, café…" aria-label="Buscar ofertas por producto o negocio" autocomplete="off">
+            </div>
+
+            <div class="chip-row" id="categoryChips" role="group" aria-label="Filtrar por tipo de negocio">
+              <button class="chip is-active" data-category="all" aria-pressed="true">Todos</button>
+              <button class="chip" data-category="panaderia" aria-pressed="false">Panadería</button>
+              <button class="chip" data-category="restaurante" aria-pressed="false">Restaurante</button>
+              <button class="chip" data-category="cafeteria" aria-pressed="false">Cafetería</button>
+            </div>
+
+            <label class="sort-field">
+              <span>Ordenar por</span>
+              <select id="sortSelect">
+                <option value="relevance">Recomendados</option>
+                <option value="discount">Mayor descuento</option>
+                <option value="price-asc">Menor precio</option>
+                <option value="distance">Más cercanos</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="results-meta" id="resultsMeta" aria-live="polite"></p>
+        <div class="offer-grid" id="offerGrid"></div>
+
+        <div class="empty-state" id="offersEmpty" hidden>
+          <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
+          <p><strong>No encontramos ofertas</strong></p>
+          <p class="muted">Prueba con otra búsqueda o cambia los filtros.</p>
+          <button class="btn btn-outline" id="clearFilters">Limpiar filtros</button>
+        </div>
+      </section>
+
+      <div class="container section">
+        <div class="cta-band reveal">
+          <div>
+            <h3>¿Tienes excedentes al cerrar el día?</h3>
+            <p>Publícalos en minutos y recupera parte de la inversión sin tirar comida.</p>
+          </div>
+          <button class="btn btn-accent" data-goto="panel">Publicar una oferta</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MIS PEDIDOS ==================== -->
+    <section class="view" data-view="reservas" id="reservas" hidden>
+      <div class="container section section-reservas">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Mis pedidos</p>
+            <h2>Tus retiros</h2>
+          </div>
+          <p class="section-note">Muestra el código en el local y paga al retirar.</p>
+        </div>
+        <div class="reservation-list" id="reservationsList"></div>
+        <div class="empty-state" id="reservationsEmpty" hidden>
+          <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <p><strong>Todavía no tienes pedidos</strong></p>
+          <p class="muted">Cuando confirmes un pedido, tu código de retiro aparece aquí.</p>
+          <button class="btn btn-primary" data-goto="explorar">Explorar ofertas</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL DEL NEGOCIO ==================== -->
+    <section class="view" data-view="panel" id="panel" hidden>
+      <div class="container section section-panel">
+        <div class="section-head reveal">
+          <div>
+            <h2 id="panelBusinessName">Creá tu negocio</h2>
+            <p class="section-note" id="panelBusinessNote">Publica tus excedentes del día y sigue la recuperación en tiempo real.</p>
+          </div>
+        </div>
+
+        <section class="negocio reveal" id="businessSetup" aria-label="Crear mi negocio">
+          <form id="businessForm" novalidate>
+            <div class="field biz-wide" data-field="bizName">
+              <label for="f-biz-name">Nombre del negocio</label>
+              <input id="f-biz-name" name="bizName" type="text" maxlength="60" placeholder="Ej.: Panadería del barrio" autocomplete="organization">
+              <p class="field-error" data-biz-error="bizName" role="alert"></p>
+            </div>
+            <div class="field" data-field="bizCategory">
+              <label for="f-biz-category">Rubro</label>
+              <select id="f-biz-category" name="bizCategory">
+                <option value="panaderia">Panadería</option>
+                <option value="restaurante">Restaurante</option>
+                <option value="cafeteria">Cafetería</option>
+              </select>
+              <p class="field-error" data-biz-error="bizCategory" role="alert"></p>
+            </div>
+            <div class="field" data-field="bizZone">
+              <label for="f-biz-zone">Zona</label>
+              <input id="f-biz-zone" name="bizZone" type="text" maxlength="40" placeholder="Ej.: Centro" autocomplete="off">
+              <p class="field-error" data-biz-error="bizZone" role="alert"></p>
+            </div>
+            <div class="field biz-wide" data-field="bizAddress">
+              <label for="f-biz-address">Dirección <span class="label-optional">(opcional)</span></label>
+              <input id="f-biz-address" name="bizAddress" type="text" maxlength="80" placeholder="Ej.: Calle Sucre #124" autocomplete="street-address">
+              <p class="field-error" data-biz-error="bizAddress" role="alert"></p>
+            </div>
+            <button type="submit" class="crear">Crear mi negocio</button>
+            <p class="biz-aviso" id="bizAviso" role="status"></p>
+          </form>
+          <aside class="biz-preview" aria-label="Vista previa de tu negocio">
+            <div class="biz-vista">
+              <div class="biz-banner" aria-hidden="true"></div>
+              <div class="biz-ficha">
+                <div class="biz-avatar" id="vInicial" aria-hidden="true"></div>
+                <span class="biz-chip" id="vRubro">Panadería</span>
+                <p class="biz-preview-name" id="vNombre">Nombre de tu negocio</p>
+                <p class="biz-lugar" id="vLugar">Tu zona</p>
+              </div>
+            </div>
+            <p class="biz-preview-note">Vista previa en vivo</p>
+          </aside>
+        </section>
+
+        <div id="panelContent">
+        <div class="metrics reveal">
+          <div class="metric-card">
+            <p class="metric-label">Publicaciones activas</p>
+            <p class="metric-value" id="mActive">0</p>
+            <p class="metric-sub">visibles en el catálogo</p>
+          </div>
+          <div class="metric-card">
+            <p class="metric-label">Unidades disponibles</p>
+            <p class="metric-value" id="mUnits">0</p>
+            <p class="metric-sub">listas para reservar</p>
+          </div>
+          <div class="metric-card">
+            <p class="metric-label">Unidades vendidas</p>
+            <p class="metric-value" id="mSold">0</p>
+            <p class="metric-sub">en el piloto</p>
+          </div>
+          <div class="metric-card metric-accent">
+            <p class="metric-label">Ingreso estimado</p>
+            <p class="metric-value" id="mRevenue">Bs 0</p>
+            <p class="metric-sub">después de la comisión del 10 %</p>
+          </div>
+        </div>
+
+        <div class="panel-layout">
+          <form class="card form-card" id="offerForm" novalidate>
+            <div class="card-head">
+              <h3>Nueva publicación</h3>
+              <p class="muted">Solo productos aptos para el consumo.</p>
+            </div>
+
+            <div class="field" data-field="title">
+              <label for="f-title">Producto</label>
+              <input id="f-title" name="title" type="text" maxlength="60" placeholder="Ej.: Lote de 6 panes artesanales" autocomplete="off">
+              <p class="field-error" data-error="title" role="alert"></p>
+            </div>
+
+            <div class="field" data-field="category">
+              <label for="f-category">Categoría</label>
+              <select id="f-category" name="category">
+                <option value="panaderia">Panadería</option>
+                <option value="restaurante">Restaurante</option>
+                <option value="cafeteria">Cafetería</option>
+              </select>
+              <p class="field-error" data-error="category" role="alert"></p>
+            </div>
+
+            <div class="grid-2">
+              <div class="field" data-field="qty">
+                <label for="f-qty">Cantidad disponible</label>
+                <input id="f-qty" name="qty" type="number" min="1" max="99" step="1" value="1">
+                <p class="field-error" data-error="qty" role="alert"></p>
+              </div>
+              <div class="field" data-field="unit">
+                <label for="f-unit">Unidad</label>
+                <select id="f-unit" name="unit">
+                  <option value="unidades">Unidades</option>
+                  <option value="porciones">Porciones</option>
+                  <option value="combos">Combos</option>
+                  <option value="cajas">Cajas</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field" data-field="originalPrice">
+                <label for="f-original">Precio habitual (Bs)</label>
+                <input id="f-original" name="originalPrice" type="number" min="0.5" step="0.5" placeholder="20">
+                <p class="field-error" data-error="originalPrice" role="alert"></p>
+              </div>
+              <div class="field" data-field="price">
+                <label for="f-price">Precio con descuento (Bs)</label>
+                <input id="f-price" name="price" type="number" min="0.5" step="0.5" placeholder="12">
+                <p class="field-error" data-error="price" role="alert"></p>
+              </div>
+            </div>
+
+            <p class="hint" id="discountHint">El descuento se calcula automáticamente.</p>
+
+            <div class="grid-2">
+              <div class="field" data-field="from">
+                <label for="f-from">Retiro desde</label>
+                <input id="f-from" name="from" type="time" value="18:00">
+                <p class="field-error" data-error="from" role="alert"></p>
+              </div>
+              <div class="field" data-field="to">
+                <label for="f-to">Retiro hasta</label>
+                <input id="f-to" name="to" type="time" value="20:00">
+                <p class="field-error" data-error="to" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="field" data-field="description">
+              <label for="f-description">Descripción <span class="label-optional">(opcional)</span></label>
+              <textarea id="f-description" name="description" rows="2" maxlength="120" placeholder="Qué incluye, cómo se conservó, para cuándo alcanza…"></textarea>
+              <p class="field-error" data-error="description" role="alert"></p>
+            </div>
+
+            <div class="field" data-field="allergens">
+              <label for="f-allergens">Alérgenos <span class="label-optional">(opcional)</span></label>
+              <input id="f-allergens" name="allergens" type="text" maxlength="80" placeholder="Gluten, lácteos, maní…">
+              <p class="field-error" data-error="allergens" role="alert"></p>
+            </div>
+
+            <p class="form-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+              Respeta fechas de consumo, temperaturas y normas sanitarias. La plataforma no acepta alimentos vencidos o en mal estado.
+            </p>
+
+            <button type="submit" class="btn btn-primary btn-block">Publicar oferta</button>
+          </form>
+
+          <div class="card manage-card">
+            <div class="card-head">
+              <h3>Mis publicaciones</h3>
+              <p class="muted" id="manageMeta"></p>
+            </div>
+            <ul class="manage-list" id="manageList"></ul>
+            <div class="empty-state empty-compact" id="manageEmpty" hidden>
+              <p><strong>Sin publicaciones</strong></p>
+              <p class="muted">Publica tu primer excedente con el formulario.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div class="panel-reset">
+          <button class="link-btn" id="resetDemo" type="button">Reiniciar datos de la demo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="section-divider section-divider-footer reveal" aria-hidden="true">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none" focusable="false">
+      <path d="M0,42 C240,78 480,4 720,34 C960,64 1200,12 1440,44 L1440,70 L0,70 Z"/>
+    </svg>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo-chip">
+          <img class="footer-logo" src="img/logo-removebg.webp" alt="" width="256" height="256">
+        </span>
+        <div>
+          <strong>CeroDesperdicio</strong>
+          <p class="footer-tagline">Comida rica y fresca, cerca de ti y a mitad de precio.</p>
+          <p class="footer-about">Conectamos panaderías, restaurantes y cafeterías de Santa Cruz con personas que quieren comer bien pagando menos.</p>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Secciones del pie">
+        <h3>Explora</h3>
+        <button data-goto="explorar">Ofertas cerca de ti</button>
+        <button data-goto="reservas">Mis pedidos</button>
+        <button data-goto="panel">Mi negocio</button>
+      </nav>
+
+      <div class="footer-info">
+        <h3>Cómo funciona</h3>
+        <ul>
+          <li>Reservas tu oferta del día en segundos</li>
+          <li>Retiras en el local en el horario indicado</li>
+          <li>Pagas al retirar: precio final, sin sorpresas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 CeroDesperdicio · Santa Cruz de la Sierra, Bolivia</p>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <header class="drawer-head">
+      <div>
+        <h2 id="cartTitle">Tu carrito</h2>
+        <p class="muted">Pagas al retirar en cada local.</p>
+      </div>
+      <div class="drawer-actions">
+        <button class="link-btn" id="clearCart">Vaciar</button>
+        <button class="icon-btn" id="closeCart" aria-label="Cerrar carrito">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="drawer-body" id="cartBody"></div>
+
+    <footer class="drawer-foot" id="cartFoot" hidden>
+      <dl class="totals" id="cartTotals"></dl>
+      <p class="split-note" id="cartSplit"></p>
+      <button class="btn btn-primary btn-block" id="confirmReservation">Confirmar pedido</button>
+      <p class="fineprint">La comisión de CeroDesperdicio (10 %) se descuenta del total. El pago se realiza en el local.</p>
+    </footer>
+  </aside>
+
+  <div class="overlay detail-overlay" id="detailOverlay" hidden></div>
+
+  <div class="detail-dialog" id="offerDetail" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <div class="detail-body" id="offerDetailBody"></div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">CeroDesperdicio necesita JavaScript para funcionar en esta demo.</div>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
